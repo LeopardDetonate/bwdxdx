@@ -1,0 +1,48 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "limit-order-book"
+version = "0.1.0"
+edition = "2021"
+authors = ["Aditya <radityavardhan@proton.me>"]
+description = "An ultra-low latency, zero-allocation Limit Order Book designed for High-Frequency Trading (HFT) in Rust"
+readme = "README.md"
+license = "MIT"
+repository = "https://github.com/SyncodeX7/Limit-Order-Book"
+keywords = ["hft", "order-book", "trading", "low-latency", "exchange"]
+categories = ["finance", "data-structures", "algorithms"]
+
+[features]
+default = ["std"]
+std = []
+
+[dependencies]
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+rand = "0.8"
+
+[[bench]]
+name = "order_book_benches"
+harness = false
+
+[[example]]
+name = "market_simulation"
+path = "examples/market_simulation.rs"
+
+[[example]]
+name = "latency_histogram"
+path = "examples/latency_histogram.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+overflow-checks = false
+debug = false
+
+[profile.bench]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = false
